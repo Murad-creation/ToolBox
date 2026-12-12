@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolBox</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a href="#" class="brand">ToolBox</a><span>Works offline. Your files stay on this PC.</span></header>
+<main>
+  <section id="home">
+    <div class="tiles">
+      <a class="tile" href="#merge"><b>Merge PDF</b><span>Join several PDF files into one</span></a>
+      <a class="tile" href="#crop"><b>Image Crop</b><span>Cut out part of a picture</span></a>
+    </div>
+  </section>
+
+  <section id="merge" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>Merge PDF</h1>
+    <label class="drop" id="mDrop">Click to choose PDF files, or drop them here
+      <input type="file" id="mInput" accept=".pdf,application/pdf" multiple hidden></label>
+    <ol id="mList"></ol>
+    <button id="mGo" disabled>Merge and download</button>
+    <p class="msg" id="mMsg" role="status"></p>
+  </section>
+
+  <section id="crop" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>Image Crop</h1>
+    <label class="drop" id="cDrop">Click to choose a picture, or drop it here
+      <input type="file" id="cInput" accept="image/png,image/jpeg,image/webp" hidden></label>
+    <p class="hint" id="cHint" hidden>Drag on the picture to select the part to keep.</p>
+    <canvas id="cCanvas" hidden></canvas>
+    <p><button id="cGo" disabled>Download cropped image</button></p>
+    <p class="msg" id="cMsg" role="status"></p>
+  </section>
+</main>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/merge.js"></script>
+<script src="js/crop.js"></script>
+</body>
+</html>
