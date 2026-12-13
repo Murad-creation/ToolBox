@@ -10,17 +10,23 @@
 <header><a href="#" class="brand">ToolBox</a><span>Works offline. Your files stay on this PC.</span></header>
 <main>
   <section id="home">
+    <h2>PDF</h2>
     <div class="tiles">
-      <a class="tile" href="tools/cutfit/CutFit.html"><b>CutFit</b><span>Select part of a PDF or image and save it as JPG, PNG or PDF</span></a>
       <a class="tile" href="#editor"><b>PDF Editor</b><span>Rotate, delete, reorder and split pages</span></a>
       <a class="tile" href="#merge"><b>Merge PDF</b><span>Join several PDF files into one</span></a>
       <a class="tile" href="#word"><b>PDF to Word</b><span>Make an editable Word file from a PDF</span></a>
       <a class="tile" href="#excel"><b>PDF to Excel</b><span>Get the tables of a PDF into Excel</span></a>
       <a class="tile" href="#image"><b>PDF to Image</b><span>Save PDF pages as JPG or PNG pictures</span></a>
-      <a class="tile" href="#img2pdf"><b>Image to PDF</b><span>Put several pictures into one PDF</span></a>
+    </div>
+    <h2>ছবি</h2>
+    <div class="tiles">
+      <a class="tile" href="tools/cutfit/CutFit.html"><b>CutFit</b><span>Select part of a PDF or image and save it as JPG, PNG or PDF</span></a>
       <a class="tile" href="#resize"><b>Image Resize</b><span>Change size in pixels and KB</span></a>
+      <a class="tile" href="#img2pdf"><b>Image to PDF</b><span>Put several pictures into one PDF</span></a>
+    </div>
+    <h2>হিসাব</h2>
+    <div class="tiles">
       <a class="tile" href="#words"><b>টাকা কথায়</b><span>Write an amount in Bangla and English words</span></a>
-      <a class="tile" href="#crop"><b>Image Crop</b><span>Cut out part of a picture</span></a>
     </div>
   </section>
 
@@ -121,16 +127,6 @@
     <p><span id="tEn"></span></p><button data-copy="tEn">Copy English</button>
   </section>
 
-  <section id="crop" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>Image Crop</h1>
-    <label class="drop" id="cDrop">Click to choose a picture, or drop it here
-      <input type="file" id="cInput" accept="image/png,image/jpeg,image/webp" hidden></label>
-    <p class="hint" id="cHint" hidden>Drag on the picture to select the part to keep.</p>
-    <canvas id="cCanvas" hidden></canvas>
-    <p><button id="cGo" disabled>Download cropped image</button></p>
-    <p class="msg" id="cMsg" role="status"></p>
-  </section>
 </main>
 <script src="lib/pdf-lib.min.js"></script>
 <script src="lib/pdf.min.js"></script>
@@ -148,6 +144,5 @@
 <script src="js/resize.js"></script>
 <script src="js/words.js"></script>
 <script src="js/merge.js"></script>
-<script src="js/crop.js"></script>
 </body>
 </html>

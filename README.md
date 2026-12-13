@@ -13,4 +13,3 @@ No internet is needed and files are never uploaded.
 - Image Resize (pixels and KB)
 - Taka in words (Bangla and English)
 - Merge PDF
-- Image Crop
