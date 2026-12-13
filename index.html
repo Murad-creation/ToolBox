@@ -25,13 +25,13 @@
       <a class="tile" href="#excel"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-excel"/></svg></span><span><b>PDF to Excel</b><small>Get the tables into Excel</small></span></a>
       <a class="tile" href="#image"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><span><b>PDF to Image</b><small>Save pages as JPG or PNG</small></span></a>
     </div>
-    <h2>ছবি</h2><div class="tiles">
+    <h2>Images</h2><div class="tiles">
       <a class="tile" href="tools/cutfit/CutFit.html"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>CutFit</b><small>Cut a part of a PDF or image</small></span></a>
       <a class="tile" href="#resize"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-resize"/></svg></span><span><b>Image Resize</b><small>Change size in pixels and KB</small></span></a>
       <a class="tile" href="#img2pdf"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-topdf"/></svg></span><span><b>Image to PDF</b><small>Put pictures into one PDF</small></span></a>
     </div>
-    <h2>হিসাব</h2><div class="tiles">
-      <a class="tile" href="#words"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-words"/></svg></span><span><b>টাকা কথায়</b><small>Amount in Bangla and English words</small></span></a>
+    <h2>Calculation</h2><div class="tiles">
+      <a class="tile" href="#words"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-words"/></svg></span><span><b>Amount in Words</b><small>Amount in Bangla and English words</small></span></a>
     </div>
   </section>
 
@@ -119,12 +119,12 @@
     <aside><div class="card"><h3>Size</h3><div class="body"><label class="row">Ready size<select id="rPreset"><option value="">Custom</option><option value="300,300,100">Photo 300×300, 100 KB</option><option value="300,80,60">Signature 300×80, 60 KB</option></select></label><label class="row">Width<input id="rW" type="number" min="1" placeholder="px"></label><label class="row">Height<input id="rH" type="number" min="1" placeholder="px"></label><label class="row">Max KB<input id="rKb" type="number" min="1" placeholder="no limit"></label></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="rGo" disabled>Resize and download</button><p class="msg" id="rMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">The result is a JPG. If the shape differs, the edges are cut off; use CutFit first to choose the part. Check the sizes your application form asks for.</p></div></div></aside>
   </section>
 
-  <section id="words" class="tool" data-title="টাকা কথায়" hidden>
+  <section id="words" class="tool" data-title="Amount in Words" hidden>
     <div class="card work">
       <div class="tb"><span class="chip">Result</span></div>
       <div class="stage has"><div class="result">
         <div class="figure" id="tNumber">0</div>
-        <div class="line"><h4>বাংলা</h4><p id="tBn"></p><button data-copy="tBn">Copy Bangla</button></div>
+        <div class="line"><h4>Bangla</h4><p id="tBn"></p><button data-copy="tBn">Copy Bangla</button></div>
         <div class="line"><h4>English</h4><p id="tEn"></p><button data-copy="tEn">Copy English</button></div>
       </div></div>
     </div>
@@ -143,17 +143,10 @@
     <p class="note">CutFit has its own settings inside CutFit.</p>
     <button id="sReset">Reset to default</button>
     <details id="about">
-      <summary>About / Developer / দাবিত্যাগ</summary>
+      <summary>About / Developer / Disclaimer</summary>
       <p><b>Author &amp; Rights holder:</b> Amzad Hossain<br><b>Developed by:</b> Islander Technologies<br><b>Contact:</b> <a href="mailto:islandertechnologies@gmail.com">islandertechnologies@gmail.com</a></p>
-      <h4>দাবিত্যাগ</h4>
-      <ul>
-        <li>ToolBox কাজ সহজ করার জন্য বানানো একটি স্বাধীন টুল। কোনো ব্যাংক বা প্রতিষ্ঠানের সাথে এর কোনো সম্পর্ক, অনুমোদন বা সংযোগ নেই।</li>
-        <li>অ্যাপটি অফলাইনে চলে। অ্যাপের কোড আপনার কোনো ফাইল বা তথ্য কোথাও পাঠায় না।</li>
-        <li>রূপান্তর, হিসাব ও কথায় লেখা অঙ্কে ভুল থাকতে পারে। ব্যবহারের আগে মিলিয়ে নিন এবং আসল ফাইল রেখে দিন।</li>
-        <li>সফটওয়্যারটি "যেমন আছে" ভিত্তিতে দেওয়া; ব্যবহারের দায় ব্যবহারকারীর।</li>
-      </ul>
       <h4>Disclaimer</h4>
-      <ul lang="en">
+      <ul>
         <li>ToolBox is an independent tool made to make work easier. It has no relationship, affiliation or endorsement with any bank or organization.</li>
         <li>The app works offline. Its code does not send your files or data anywhere.</li>
         <li>Conversions, calculations and amounts in words can contain mistakes. Check them before use and keep your original files.</li>

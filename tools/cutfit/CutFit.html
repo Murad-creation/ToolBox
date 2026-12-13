@@ -221,10 +221,10 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padd
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const DEF={fmt:"jpg",q:92,auto:true,dpi:200,white:true,prefix:"",theme:"auto",lang:"bn",saveImg:true,pdfEach:false,pdfGroup:false,rw:340};
+const DEF={fmt:"jpg",q:92,auto:true,dpi:200,white:true,prefix:"",theme:"auto",lang:"en",saveImg:true,pdfEach:false,pdfGroup:false,rw:340};
 let S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem("cutfit.settings")||"{}"))}catch(e){}
-if(S.lang!=="en"&&S.lang!=="bn")S.lang="bn";
+if(S.lang!=="en"&&S.lang!=="bn")S.lang="en";
 function saveS(){try{localStorage.setItem("cutfit.settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- language ---------- */
