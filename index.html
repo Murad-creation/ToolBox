@@ -14,6 +14,7 @@
   <span class="sp"></span>
   <a href="#" class="btn" id="homeBtn">All tools</a>
   <button id="theme" title="Light / dark">🌓</button>
+  <button id="settingsBtn">⚙ Settings</button>
 </header>
 <main>
   <section id="home">
@@ -130,7 +131,38 @@
     <aside><div class="card"><h3>Amount</h3><div class="body"><input class="amount" id="tAmount" inputmode="decimal" autocomplete="off" placeholder="125000.50" aria-label="Amount"><p class="msg" id="tMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Bangla or English digits can be typed. Up to two decimals for poisha.</p></div></div></aside>
   </section>
 </main>
-<footer><span>Works offline. Your files stay on this PC.</span><span>Author: Amzad Hossain</span></footer>
+<footer><span>Works offline. Your files stay on this PC.</span><span><button class="link" id="aboutBtn">About &amp; disclaimer</button> · Developed by Islander Technologies · Author: Amzad Hossain</span></footer>
+<dialog id="settings" aria-labelledby="setTitle">
+  <h2 id="setTitle">Settings</h2>
+  <div class="rows">
+    <label class="row">Theme<select id="sTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Same as computer</option></select></label>
+    <label class="row">PDF to Image: format<select id="s-iType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>
+    <label class="row">PDF to Image: quality<select id="s-iDpi"><option value="96">Small (96 DPI)</option><option value="150">Normal (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label>
+    <label class="row">Image to PDF: page<select id="s-pSize"><option value="a4">A4</option><option value="fit">Same as picture</option></select></label>
+    <p class="note">CutFit has its own settings inside CutFit.</p>
+    <button id="sReset">Reset to default</button>
+    <details id="about">
+      <summary>About / Developer / দাবিত্যাগ</summary>
+      <p><b>Author &amp; Rights holder:</b> Amzad Hossain<br><b>Developed by:</b> Islander Technologies<br><b>Contact:</b> <a href="mailto:islandertechnologies@gmail.com">islandertechnologies@gmail.com</a></p>
+      <h4>দাবিত্যাগ</h4>
+      <ul>
+        <li>ToolBox কাজ সহজ করার জন্য বানানো একটি স্বাধীন টুল। কোনো ব্যাংক বা প্রতিষ্ঠানের সাথে এর কোনো সম্পর্ক, অনুমোদন বা সংযোগ নেই।</li>
+        <li>অ্যাপটি অফলাইনে চলে। অ্যাপের কোড আপনার কোনো ফাইল বা তথ্য কোথাও পাঠায় না।</li>
+        <li>রূপান্তর, হিসাব ও কথায় লেখা অঙ্কে ভুল থাকতে পারে। ব্যবহারের আগে মিলিয়ে নিন এবং আসল ফাইল রেখে দিন।</li>
+        <li>সফটওয়্যারটি "যেমন আছে" ভিত্তিতে দেওয়া; ব্যবহারের দায় ব্যবহারকারীর।</li>
+      </ul>
+      <h4>Disclaimer</h4>
+      <ul lang="en">
+        <li>ToolBox is an independent tool made to make work easier. It has no relationship, affiliation or endorsement with any bank or organization.</li>
+        <li>The app works offline. Its code does not send your files or data anywhere.</li>
+        <li>Conversions, calculations and amounts in words can contain mistakes. Check them before use and keep your original files.</li>
+        <li>The software is provided "as is"; use is at your own responsibility.</li>
+      </ul>
+      <p class="note">Uses pdf.js (Apache 2.0), pdf-lib (MIT), docx (MIT), SheetJS (Apache 2.0), JSZip (MIT) and the Hind Siliguri font (SIL OFL 1.1).</p>
+    </details>
+  </div>
+  <div class="dfoot"><button class="primary" id="sClose">OK</button></div>
+</dialog>
 <script src="lib/pdf-lib.min.js"></script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
@@ -148,5 +180,6 @@
 <script src="js/resize.js"></script>
 <script src="js/words.js"></script>
 <script src="js/merge.js"></script>
+<script src="js/settings.js"></script>
 </body>
 </html>

@@ -10,15 +10,6 @@ function route() {
 addEventListener('hashchange', route);
 route();
 
-(() => {
-  const root = document.documentElement;
-  try { root.dataset.theme = localStorage.getItem('toolbox.theme') || 'light'; } catch (e) {}
-  document.getElementById('theme').onclick = () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('toolbox.theme', root.dataset.theme); } catch (e) {}
-  };
-})();
-
 for (const button of document.querySelectorAll('[data-open]')) {
   button.onclick = () => document.getElementById(button.dataset.open).click();
 }
