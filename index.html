@@ -80,7 +80,7 @@
       </div>
       <input type="file" id="xInput" accept=".pdf,application/pdf" hidden>
     </div>
-    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="xGo" disabled>Convert to Excel</button><p class="msg" id="xMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Each PDF page becomes one sheet. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
+    <aside><div class="card"><h3>Options</h3><div class="body"><label class="row">Sheets<select id="xMode"><option value="one">All pages in one sheet</option><option value="pages">A sheet for each page</option></select></label></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="xGo" disabled>Convert to Excel</button><p class="msg" id="xMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Table borders in the PDF give the most accurate columns. Always check the result against the PDF. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
   </section>
 
   <section id="image" class="tool" data-title="PDF to Image" hidden>
@@ -139,6 +139,7 @@
     <label class="row">PDF to Image: format<select id="s-iType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>
     <label class="row">PDF to Image: quality<select id="s-iDpi"><option value="96">Small (96 DPI)</option><option value="150">Normal (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label>
     <label class="row">Image to PDF: page<select id="s-pSize"><option value="a4">A4</option><option value="fit">Same as picture</option></select></label>
+    <label class="row">PDF to Excel: sheets<select id="s-xMode"><option value="one">All pages in one sheet</option><option value="pages">A sheet for each page</option></select></label>
     <p class="note">CutFit has its own settings inside CutFit.</p>
     <button id="sReset">Reset to default</button>
     <details id="about">

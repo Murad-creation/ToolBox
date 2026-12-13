@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const KEY = 'toolbox.settings';
-  const DEFAULTS = { theme: 'light', iType: 'image/jpeg', iDpi: '150', pSize: 'a4' };
+  const DEFAULTS = { theme: 'light', iType: 'image/jpeg', iDpi: '150', pSize: 'a4', xMode: 'one' };
   let S = { ...DEFAULTS };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -17,12 +17,13 @@
   function apply() {
     theme();
     $('sTheme').value = S.theme;
-    for (const id of ['iType', 'iDpi', 'pSize']) $(id).value = $('s-' + id).value = S[id];
+    for (const id of ['iType', 'iDpi', 'pSize', 'xMode']) $(id).value = $('s-' + id).value = S[id];
   }
   apply();
+  $('xMode').onchange = () => { S.xMode = $('s-xMode').value = $('xMode').value; save(); };
 
   $('sTheme').onchange = () => { S.theme = $('sTheme').value; save(); theme(); };
-  for (const id of ['iType', 'iDpi', 'pSize']) {
+  for (const id of ['iType', 'iDpi', 'pSize', 'xMode']) {
     $('s-' + id).onchange = () => { S[id] = $(id).value = $('s-' + id).value; save(); };
   }
   $('theme').onclick = () => {

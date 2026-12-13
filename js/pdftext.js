@@ -1,6 +1,6 @@
 // Reads the text of a PDF and rebuilds its lines, cells and columns from the text positions.
 const PdfText = (() => {
-  async function read(file) {
+  async function read(file, rules) {
     // isEvalSupported:false stops a crafted PDF from running script (CVE-2024-4367).
     const task = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
     try {
@@ -12,7 +12,7 @@ const PdfText = (() => {
           // Some fonts give unreadable letters as control characters, which Office files cannot hold.
           return { s: t.str.replace(/[\u0000-\u001F]/g, ''), x: m[4], y: m[5], w: t.width, h: Math.hypot(m[2], m[3]) };
         });
-        pages.push({ width: view.width, height: view.height, lines: lines(items) });
+        pages.push({ width: view.width, height: view.height, items: [...items], lines: lines(items), rules: rules && await rules(page, view) });
       }
       return pages;
     } finally { await task.destroy(); }
@@ -70,7 +70,7 @@ const PdfText = (() => {
 })();
 
 // The page part shared by PDF to Word and PDF to Excel.
-function setupConverter(prefix, ext, build) {
+function setupConverter(prefix, ext, build, rules) {
   const $ = id => document.getElementById(prefix + id);
   let file = null, busy = false;
   setupPicker($('Drop'), $('Input'), ([f]) => {
@@ -87,7 +87,7 @@ function setupConverter(prefix, ext, build) {
     busy = true; $('Go').disabled = true;
     $('Msg').textContent = 'Converting…';
     try {
-      const pages = await PdfText.read(f);
+      const pages = await PdfText.read(f, rules);
       if (!PdfText.hasText(pages)) {
         $('Msg').textContent = 'No text found. This looks like a scanned PDF (pictures of pages), which this tool cannot convert.';
       } else {
