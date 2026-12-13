@@ -19,3 +19,9 @@ button{font:inherit;padding:9px 18px;border:0;border-radius:6px;background:#1453
 button:disabled{opacity:.4;cursor:default}
 canvas{max-width:100%;cursor:crosshair;touch-action:none;background:#fff}
 .msg{color:#9a3412}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.page{background:#fff;border:2px solid #d5dde3;border-radius:8px;padding:8px;text-align:center}
+.page.picked{border-color:#14532d;background:#e9f5ee}
+.thumb{display:flex;align-items:center;justify-content:center;height:160px;cursor:pointer}
+.thumb canvas{cursor:pointer;box-shadow:0 0 4px #0004}
+.page button{padding:2px 9px;margin:0 2px}

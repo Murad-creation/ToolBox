@@ -12,6 +12,7 @@
   <section id="home">
     <div class="tiles">
       <a class="tile" href="tools/cutfit/CutFit.html"><b>CutFit</b><span>Select part of a PDF or image and save it as JPG, PNG or PDF</span></a>
+      <a class="tile" href="#editor"><b>PDF Editor</b><span>Rotate, delete, reorder and split pages</span></a>
       <a class="tile" href="#merge"><b>Merge PDF</b><span>Join several PDF files into one</span></a>
       <a class="tile" href="#word"><b>PDF to Word</b><span>Make an editable Word file from a PDF</span></a>
       <a class="tile" href="#excel"><b>PDF to Excel</b><span>Get the tables of a PDF into Excel</span></a>
@@ -51,6 +52,18 @@
     <p>Each PDF page becomes one sheet. Works best with clear tables. Scanned PDFs do not work, and Bangla text may come out wrong.</p>
   </section>
 
+  <section id="editor" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>PDF Editor</h1>
+    <label class="drop" id="eDrop">Click to choose a PDF file, or drop it here
+      <input type="file" id="eInput" accept=".pdf,application/pdf" hidden></label>
+    <p id="eCount"></p>
+    <button id="eSave" disabled>Save PDF</button>
+    <button id="ePart" disabled>Save selected pages only</button>
+    <p class="msg" id="eMsg" role="status"></p>
+    <div class="grid" id="eGrid"></div>
+  </section>
+
   <section id="crop" hidden>
     <a href="#">&larr; Home</a>
     <h1>Image Crop</h1>
@@ -71,6 +84,7 @@
 <script src="js/pdftext.js"></script>
 <script src="js/word.js"></script>
 <script src="js/excel.js"></script>
+<script src="js/editor.js"></script>
 <script src="js/merge.js"></script>
 <script src="js/crop.js"></script>
 </body>
