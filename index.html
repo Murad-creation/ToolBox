@@ -13,6 +13,8 @@
     <div class="tiles">
       <a class="tile" href="tools/cutfit/CutFit.html"><b>CutFit</b><span>Select part of a PDF or image and save it as JPG, PNG or PDF</span></a>
       <a class="tile" href="#merge"><b>Merge PDF</b><span>Join several PDF files into one</span></a>
+      <a class="tile" href="#word"><b>PDF to Word</b><span>Make an editable Word file from a PDF</span></a>
+      <a class="tile" href="#excel"><b>PDF to Excel</b><span>Get the tables of a PDF into Excel</span></a>
       <a class="tile" href="#crop"><b>Image Crop</b><span>Cut out part of a picture</span></a>
     </div>
   </section>
@@ -27,6 +29,28 @@
     <p class="msg" id="mMsg" role="status"></p>
   </section>
 
+  <section id="word" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>PDF to Word</h1>
+    <label class="drop" id="wDrop">Click to choose a PDF file, or drop it here
+      <input type="file" id="wInput" accept=".pdf,application/pdf" hidden></label>
+    <p id="wName"></p>
+    <button id="wGo" disabled>Convert and download</button>
+    <p class="msg" id="wMsg" role="status"></p>
+    <p>Text and simple tables are converted. Pictures, colours and fonts are not copied. Scanned PDFs do not work, and Bangla text may come out wrong.</p>
+  </section>
+
+  <section id="excel" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>PDF to Excel</h1>
+    <label class="drop" id="xDrop">Click to choose a PDF file, or drop it here
+      <input type="file" id="xInput" accept=".pdf,application/pdf" hidden></label>
+    <p id="xName"></p>
+    <button id="xGo" disabled>Convert and download</button>
+    <p class="msg" id="xMsg" role="status"></p>
+    <p>Each PDF page becomes one sheet. Works best with clear tables. Scanned PDFs do not work, and Bangla text may come out wrong.</p>
+  </section>
+
   <section id="crop" hidden>
     <a href="#">&larr; Home</a>
     <h1>Image Crop</h1>
@@ -39,7 +63,14 @@
   </section>
 </main>
 <script src="lib/pdf-lib.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+<script src="lib/docx.umd.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
 <script src="js/app.js"></script>
+<script src="js/pdftext.js"></script>
+<script src="js/word.js"></script>
+<script src="js/excel.js"></script>
 <script src="js/merge.js"></script>
 <script src="js/crop.js"></script>
 </body>
