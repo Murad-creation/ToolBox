@@ -25,3 +25,12 @@ function download(blob, name) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
+
+function loadImage(file) {
+  return new Promise((done, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(url); done(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('Not a picture: ' + file.name)); };
+    img.src = url;
+  });
+}

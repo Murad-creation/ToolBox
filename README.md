@@ -9,5 +9,8 @@ No internet is needed and files are never uploaded.
 - PDF to Excel (one sheet per page)
 - PDF Editor (rotate, delete, reorder and split pages)
 - PDF to Image (JPG or PNG; several pages come as a ZIP)
+- Image to PDF
+- Image Resize (pixels and KB)
+- Taka in words (Bangla and English)
 - Merge PDF
 - Image Crop

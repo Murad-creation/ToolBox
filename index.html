@@ -17,6 +17,9 @@
       <a class="tile" href="#word"><b>PDF to Word</b><span>Make an editable Word file from a PDF</span></a>
       <a class="tile" href="#excel"><b>PDF to Excel</b><span>Get the tables of a PDF into Excel</span></a>
       <a class="tile" href="#image"><b>PDF to Image</b><span>Save PDF pages as JPG or PNG pictures</span></a>
+      <a class="tile" href="#img2pdf"><b>Image to PDF</b><span>Put several pictures into one PDF</span></a>
+      <a class="tile" href="#resize"><b>Image Resize</b><span>Change size in pixels and KB</span></a>
+      <a class="tile" href="#words"><b>টাকা কথায়</b><span>Write an amount in Bangla and English words</span></a>
       <a class="tile" href="#crop"><b>Image Crop</b><span>Cut out part of a picture</span></a>
     </div>
   </section>
@@ -80,6 +83,44 @@
     <p class="msg" id="iMsg" role="status"></p>
   </section>
 
+  <section id="img2pdf" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>Image to PDF</h1>
+    <label class="drop" id="pDrop">Click to choose pictures, or drop them here
+      <input type="file" id="pInput" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+    <ol id="pList"></ol>
+    <p class="options"><label>Page <select id="pSize"><option value="a4">A4</option><option value="fit">Same as picture</option></select></label></p>
+    <button id="pGo" disabled>Make PDF and download</button>
+    <p class="msg" id="pMsg" role="status"></p>
+  </section>
+
+  <section id="resize" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>Image Resize</h1>
+    <label class="drop" id="rDrop">Click to choose a picture, or drop it here
+      <input type="file" id="rInput" accept="image/png,image/jpeg,image/webp" hidden></label>
+    <p id="rName"></p>
+    <p class="options">
+      <label>Ready size <select id="rPreset"><option value="">Custom</option><option value="300,300,100">Photo 300×300, 100 KB</option><option value="300,80,60">Signature 300×80, 60 KB</option></select></label>
+      <label>Width <input id="rW" type="number" min="1" placeholder="px"></label>
+      <label>Height <input id="rH" type="number" min="1" placeholder="px"></label>
+      <label>Max KB <input id="rKb" type="number" min="1" placeholder="no limit"></label>
+    </p>
+    <button id="rGo" disabled>Resize and download</button>
+    <p class="msg" id="rMsg" role="status"></p>
+    <p>The result is a JPG. If the shape differs, the edges are cut off; use CutFit first to choose the part yourself. Check the sizes your application form asks for.</p>
+  </section>
+
+  <section id="words" hidden>
+    <a href="#">&larr; Home</a>
+    <h1>টাকা কথায়</h1>
+    <p><label>Amount <input id="tAmount" inputmode="decimal" autocomplete="off" placeholder="125000.50"></label></p>
+    <p class="msg" id="tMsg" role="status"></p>
+    <p id="tNumber"></p>
+    <p><span id="tBn"></span></p><button data-copy="tBn">Copy Bangla</button>
+    <p><span id="tEn"></span></p><button data-copy="tEn">Copy English</button>
+  </section>
+
   <section id="crop" hidden>
     <a href="#">&larr; Home</a>
     <h1>Image Crop</h1>
@@ -103,6 +144,9 @@
 <script src="js/excel.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/toimage.js"></script>
+<script src="js/img2pdf.js"></script>
+<script src="js/resize.js"></script>
+<script src="js/words.js"></script>
 <script src="js/merge.js"></script>
 <script src="js/crop.js"></script>
 </body>
