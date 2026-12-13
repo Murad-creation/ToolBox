@@ -3,25 +3,12 @@
   let files = [], busy = false;
 
   function render() {
-    $('mList').replaceChildren(...files.map((f, i) => {
-      const li = document.createElement('li');
-      const name = document.createElement('span');
-      name.textContent = f.name;
-      li.append(name);
-      const btn = (label, title, off, fn) => {
-        const b = document.createElement('button');
-        b.textContent = label; b.title = title; b.disabled = off || busy;
-        b.onclick = () => { fn(); render(); };
-        li.append(b);
-      };
-      const swap = j => [files[i], files[j]] = [files[j], files[i]];
-      btn('↑', 'Move up', i === 0, () => swap(i - 1));
-      btn('↓', 'Move down', i === files.length - 1, () => swap(i + 1));
-      btn('✕', 'Remove', false, () => files.splice(i, 1));
-      return li;
-    }));
+    Preview.files($('mGrid'), files, busy, render);
+    $('mName').textContent = files.length ? `${files.length} file${files.length > 1 ? 's' : ''}` : 'No file chosen';
     $('mGo').disabled = busy || files.length < 2;
+    $('mClear').disabled = busy || !files.length;
   }
+  $('mClear').onclick = () => { files = []; $('mMsg').textContent = ''; render(); };
 
   setupPicker($('mDrop'), $('mInput'), picked => {
     const pdfs = picked.filter(f => /\.pdf$/i.test(f.name));

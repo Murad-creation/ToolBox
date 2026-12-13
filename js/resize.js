@@ -7,6 +7,10 @@
     try {
       img = await loadImage(f);
       file = f;
+      $('rView').src = URL.createObjectURL(f);
+      $('rView').onload = () => URL.revokeObjectURL($('rView').src);
+      $('rView').hidden = false;
+      setFilled($('rView'), true);
       $('rName').textContent = `${f.name}: ${img.naturalWidth} × ${img.naturalHeight} px, ${Math.ceil(f.size / 1024)} KB`;
       $('rMsg').textContent = '';
       $('rGo').disabled = false;

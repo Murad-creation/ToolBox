@@ -7,127 +7,130 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header><a href="#" class="brand">ToolBox</a><span>Works offline. Your files stay on this PC.</span></header>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></symbol><symbol id="i-merge" viewBox="0 0 24 24"><path d="M8 4H5v16h3M16 4h3v16h-3M8 12h8M12 8v8"/></symbol><symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M8 12l1.5 6 2.5-5 2.5 5L16 12"/></symbol><symbol id="i-excel" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 9h6v6H9z"/></symbol><symbol id="i-resize" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 15l6-6M10 9h5v5"/></symbol><symbol id="i-topdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M12 11v7M9 15l3 3 3-3"/></symbol><symbol id="i-words" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M15 5c0 6-4 6-8 6l8 8"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol></svg>
+<header>
+  <a href="#" class="brand"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span>Tool<b>Box</b></a>
+  <span class="title" id="title"></span>
+  <span class="sp"></span>
+  <a href="#" class="btn" id="homeBtn">All tools</a>
+  <button id="theme" title="Light / dark">🌓</button>
+</header>
 <main>
   <section id="home">
-    <h2>PDF</h2>
-    <div class="tiles">
-      <a class="tile" href="#editor"><b>PDF Editor</b><span>Rotate, delete, reorder and split pages</span></a>
-      <a class="tile" href="#merge"><b>Merge PDF</b><span>Join several PDF files into one</span></a>
-      <a class="tile" href="#word"><b>PDF to Word</b><span>Make an editable Word file from a PDF</span></a>
-      <a class="tile" href="#excel"><b>PDF to Excel</b><span>Get the tables of a PDF into Excel</span></a>
-      <a class="tile" href="#image"><b>PDF to Image</b><span>Save PDF pages as JPG or PNG pictures</span></a>
+    <h2>PDF</h2><div class="tiles">
+      <a class="tile" href="#editor"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><span><b>PDF Editor</b><small>Rotate, delete, reorder and split pages</small></span></a>
+      <a class="tile" href="#merge"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg></span><span><b>Merge PDF</b><small>Join several PDF files into one</small></span></a>
+      <a class="tile" href="#word"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-word"/></svg></span><span><b>PDF to Word</b><small>Make an editable Word file</small></span></a>
+      <a class="tile" href="#excel"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-excel"/></svg></span><span><b>PDF to Excel</b><small>Get the tables into Excel</small></span></a>
+      <a class="tile" href="#image"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><span><b>PDF to Image</b><small>Save pages as JPG or PNG</small></span></a>
     </div>
-    <h2>ছবি</h2>
-    <div class="tiles">
-      <a class="tile" href="tools/cutfit/CutFit.html"><b>CutFit</b><span>Select part of a PDF or image and save it as JPG, PNG or PDF</span></a>
-      <a class="tile" href="#resize"><b>Image Resize</b><span>Change size in pixels and KB</span></a>
-      <a class="tile" href="#img2pdf"><b>Image to PDF</b><span>Put several pictures into one PDF</span></a>
+    <h2>ছবি</h2><div class="tiles">
+      <a class="tile" href="tools/cutfit/CutFit.html"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>CutFit</b><small>Cut a part of a PDF or image</small></span></a>
+      <a class="tile" href="#resize"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-resize"/></svg></span><span><b>Image Resize</b><small>Change size in pixels and KB</small></span></a>
+      <a class="tile" href="#img2pdf"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-topdf"/></svg></span><span><b>Image to PDF</b><small>Put pictures into one PDF</small></span></a>
     </div>
-    <h2>হিসাব</h2>
-    <div class="tiles">
-      <a class="tile" href="#words"><b>টাকা কথায়</b><span>Write an amount in Bangla and English words</span></a>
+    <h2>হিসাব</h2><div class="tiles">
+      <a class="tile" href="#words"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-words"/></svg></span><span><b>টাকা কথায়</b><small>Amount in Bangla and English words</small></span></a>
     </div>
   </section>
 
-  <section id="merge" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>Merge PDF</h1>
-    <label class="drop" id="mDrop">Click to choose PDF files, or drop them here
-      <input type="file" id="mInput" accept=".pdf,application/pdf" multiple hidden></label>
-    <ol id="mList"></ol>
-    <button id="mGo" disabled>Merge and download</button>
-    <p class="msg" id="mMsg" role="status"></p>
+  <section id="editor" class="tool" data-title="PDF Editor" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="eInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="eName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="eDrop" data-open="eInput"><b>Drag a PDF file here</b><span>or click to choose</span></button></div>
+        <div class="grid" id="eGrid"></div>
+      </div>
+      <input type="file" id="eInput" accept=".pdf,application/pdf" hidden>
+    </div>
+    <aside><div class="card"><h3>Selection</h3><div class="body"><p class="note" id="eCount">Click a page to select it.</p><div class="pair"><button id="eAll" disabled>Select all</button><button id="eDel" disabled>Delete selected</button></div></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="eSave" disabled>Save PDF</button><button class="wide" id="ePart" disabled>Save selected pages only</button><p class="msg" id="eMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">The original file is not changed. Text inside pages cannot be edited.</p></div></div></aside>
   </section>
 
-  <section id="word" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>PDF to Word</h1>
-    <label class="drop" id="wDrop">Click to choose a PDF file, or drop it here
-      <input type="file" id="wInput" accept=".pdf,application/pdf" hidden></label>
-    <p id="wName"></p>
-    <button id="wGo" disabled>Convert and download</button>
-    <p class="msg" id="wMsg" role="status"></p>
-    <p>Text and simple tables are converted. Pictures, colours and fonts are not copied. Scanned PDFs do not work, and Bangla text may come out wrong.</p>
+  <section id="merge" class="tool" data-title="Merge PDF" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="mInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open files</button><span class="chip" id="mName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="mDrop" data-open="mInput"><b>Drag PDF files here</b><span>or click to choose</span></button></div>
+        <div class="grid" id="mGrid"></div>
+      </div>
+      <input type="file" id="mInput" accept=".pdf,application/pdf" multiple hidden>
+    </div>
+    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="mGo" disabled>Merge and download</button><button class="wide" id="mClear" disabled>Remove all</button><p class="msg" id="mMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Files are joined in the order shown. Use the arrows to change it.</p></div></div></aside>
   </section>
 
-  <section id="excel" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>PDF to Excel</h1>
-    <label class="drop" id="xDrop">Click to choose a PDF file, or drop it here
-      <input type="file" id="xInput" accept=".pdf,application/pdf" hidden></label>
-    <p id="xName"></p>
-    <button id="xGo" disabled>Convert and download</button>
-    <p class="msg" id="xMsg" role="status"></p>
-    <p>Each PDF page becomes one sheet. Works best with clear tables. Scanned PDFs do not work, and Bangla text may come out wrong.</p>
+  <section id="word" class="tool" data-title="PDF to Word" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="wInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="wName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="wDrop" data-open="wInput"><b>Drag a PDF file here</b><span>or click to choose</span></button></div>
+        <div class="grid" id="wGrid"></div>
+      </div>
+      <input type="file" id="wInput" accept=".pdf,application/pdf" hidden>
+    </div>
+    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="wGo" disabled>Convert to Word</button><p class="msg" id="wMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Text and simple tables are converted. Pictures, colours and fonts are not copied. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
   </section>
 
-  <section id="editor" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>PDF Editor</h1>
-    <label class="drop" id="eDrop">Click to choose a PDF file, or drop it here
-      <input type="file" id="eInput" accept=".pdf,application/pdf" hidden></label>
-    <p id="eCount"></p>
-    <button id="eSave" disabled>Save PDF</button>
-    <button id="ePart" disabled>Save selected pages only</button>
-    <p class="msg" id="eMsg" role="status"></p>
-    <div class="grid" id="eGrid"></div>
+  <section id="excel" class="tool" data-title="PDF to Excel" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="xInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="xName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="xDrop" data-open="xInput"><b>Drag a PDF file here</b><span>or click to choose</span></button></div>
+        <div class="grid" id="xGrid"></div>
+      </div>
+      <input type="file" id="xInput" accept=".pdf,application/pdf" hidden>
+    </div>
+    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="xGo" disabled>Convert to Excel</button><p class="msg" id="xMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Each PDF page becomes one sheet. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
   </section>
 
-  <section id="image" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>PDF to Image</h1>
-    <label class="drop" id="iDrop">Click to choose a PDF file, or drop it here
-      <input type="file" id="iInput" accept=".pdf,application/pdf" hidden></label>
-    <p id="iName"></p>
-    <p class="options">
-      <label>Format <select id="iType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>
-      <label>Quality <select id="iDpi"><option value="96">Small (96 DPI)</option><option value="150" selected>Normal (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label>
-      <label>Pages <input id="iPages" placeholder="all, or 1-3, 5"></label>
-    </p>
-    <button id="iGo" disabled>Convert and download</button>
-    <p class="msg" id="iMsg" role="status"></p>
+  <section id="image" class="tool" data-title="PDF to Image" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="iInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="iName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="iDrop" data-open="iInput"><b>Drag a PDF file here</b><span>or click to choose</span></button></div>
+        <div class="grid" id="iGrid"></div>
+      </div>
+      <input type="file" id="iInput" accept=".pdf,application/pdf" hidden>
+    </div>
+    <aside><div class="card"><h3>Options</h3><div class="body"><label class="row">Format<select id="iType"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label class="row">Quality<select id="iDpi"><option value="96">Small (96 DPI)</option><option value="150" selected>Normal (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label><label class="row">Pages<input id="iPages" placeholder="all, or 1-3, 5"></label></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="iGo" disabled>Convert and download</button><p class="msg" id="iMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Several pages are downloaded together in one ZIP file.</p></div></div></aside>
   </section>
 
-  <section id="img2pdf" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>Image to PDF</h1>
-    <label class="drop" id="pDrop">Click to choose pictures, or drop them here
-      <input type="file" id="pInput" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
-    <ol id="pList"></ol>
-    <p class="options"><label>Page <select id="pSize"><option value="a4">A4</option><option value="fit">Same as picture</option></select></label></p>
-    <button id="pGo" disabled>Make PDF and download</button>
-    <p class="msg" id="pMsg" role="status"></p>
+  <section id="img2pdf" class="tool" data-title="Image to PDF" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="pInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open files</button><span class="chip" id="pName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="pDrop" data-open="pInput"><b>Drag pictures here</b><span>or click to choose</span></button></div>
+        <div class="grid" id="pGrid"></div>
+      </div>
+      <input type="file" id="pInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+    </div>
+    <aside><div class="card"><h3>Options</h3><div class="body"><label class="row">Page<select id="pSize"><option value="a4">A4</option><option value="fit">Same as picture</option></select></label></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="pGo" disabled>Make PDF and download</button><button class="wide" id="pClear" disabled>Remove all</button><p class="msg" id="pMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Each picture becomes one page, in the order shown.</p></div></div></aside>
   </section>
 
-  <section id="resize" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>Image Resize</h1>
-    <label class="drop" id="rDrop">Click to choose a picture, or drop it here
-      <input type="file" id="rInput" accept="image/png,image/jpeg,image/webp" hidden></label>
-    <p id="rName"></p>
-    <p class="options">
-      <label>Ready size <select id="rPreset"><option value="">Custom</option><option value="300,300,100">Photo 300×300, 100 KB</option><option value="300,80,60">Signature 300×80, 60 KB</option></select></label>
-      <label>Width <input id="rW" type="number" min="1" placeholder="px"></label>
-      <label>Height <input id="rH" type="number" min="1" placeholder="px"></label>
-      <label>Max KB <input id="rKb" type="number" min="1" placeholder="no limit"></label>
-    </p>
-    <button id="rGo" disabled>Resize and download</button>
-    <p class="msg" id="rMsg" role="status"></p>
-    <p>The result is a JPG. If the shape differs, the edges are cut off; use CutFit first to choose the part yourself. Check the sizes your application form asks for.</p>
+  <section id="resize" class="tool" data-title="Image Resize" hidden>
+    <div class="card work">
+      <div class="tb"><button class="primary" data-open="rInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="rName">No file chosen</span></div>
+      <div class="stage">
+        <div class="drop"><button class="box" id="rDrop" data-open="rInput"><b>Drag a picture here</b><span>or click to choose</span></button></div>
+        <div class="single"><img id="rView" alt="Chosen picture" hidden></div>
+      </div>
+      <input type="file" id="rInput" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <aside><div class="card"><h3>Size</h3><div class="body"><label class="row">Ready size<select id="rPreset"><option value="">Custom</option><option value="300,300,100">Photo 300×300, 100 KB</option><option value="300,80,60">Signature 300×80, 60 KB</option></select></label><label class="row">Width<input id="rW" type="number" min="1" placeholder="px"></label><label class="row">Height<input id="rH" type="number" min="1" placeholder="px"></label><label class="row">Max KB<input id="rKb" type="number" min="1" placeholder="no limit"></label></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="rGo" disabled>Resize and download</button><p class="msg" id="rMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">The result is a JPG. If the shape differs, the edges are cut off; use CutFit first to choose the part. Check the sizes your application form asks for.</p></div></div></aside>
   </section>
 
-  <section id="words" hidden>
-    <a href="#">&larr; Home</a>
-    <h1>টাকা কথায়</h1>
-    <p><label>Amount <input id="tAmount" inputmode="decimal" autocomplete="off" placeholder="125000.50"></label></p>
-    <p class="msg" id="tMsg" role="status"></p>
-    <p id="tNumber"></p>
-    <p><span id="tBn"></span></p><button data-copy="tBn">Copy Bangla</button>
-    <p><span id="tEn"></span></p><button data-copy="tEn">Copy English</button>
+  <section id="words" class="tool" data-title="টাকা কথায়" hidden>
+    <div class="card work">
+      <div class="tb"><span class="chip">Result</span></div>
+      <div class="stage has"><div class="result">
+        <div class="figure" id="tNumber">0</div>
+        <div class="line"><h4>বাংলা</h4><p id="tBn"></p><button data-copy="tBn">Copy Bangla</button></div>
+        <div class="line"><h4>English</h4><p id="tEn"></p><button data-copy="tEn">Copy English</button></div>
+      </div></div>
+    </div>
+    <aside><div class="card"><h3>Amount</h3><div class="body"><input class="amount" id="tAmount" inputmode="decimal" autocomplete="off" placeholder="125000.50" aria-label="Amount"><p class="msg" id="tMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Bangla or English digits can be typed. Up to two decimals for poisha.</p></div></div></aside>
   </section>
-
 </main>
+<footer><span>Works offline. Your files stay on this PC.</span><span>Author: Amzad Hossain</span></footer>
 <script src="lib/pdf-lib.min.js"></script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
@@ -135,6 +138,7 @@
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="js/app.js"></script>
+<script src="js/preview.js"></script>
 <script src="js/pdftext.js"></script>
 <script src="js/word.js"></script>
 <script src="js/excel.js"></script>

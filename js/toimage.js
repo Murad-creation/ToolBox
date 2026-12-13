@@ -20,7 +20,8 @@
     if (!f || busy) return;
     const ok = /\.pdf$/i.test(f.name);
     file = ok ? f : null;
-    $('iName').textContent = ok ? f.name : '';
+    $('iName').textContent = ok ? f.name : 'No file chosen';
+    Preview.pages($('iGrid'), file);
     $('iMsg').textContent = ok ? '' : 'Please choose a PDF file.';
     $('iGo').disabled = !ok;
   });

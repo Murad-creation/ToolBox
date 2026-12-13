@@ -1,20 +1,41 @@
-// Page switching, file picking and downloading shared by all tools.
+// Page switching, theme, file picking and downloading shared by all tools.
 function route() {
   const id = location.hash.slice(1) || 'home';
   const sections = [...document.querySelectorAll('main > section')];
-  const known = sections.some(s => s.id === id) ? id : 'home';
-  sections.forEach(s => s.hidden = s.id !== known);
+  const current = sections.find(s => s.id === id) || sections[0];
+  sections.forEach(s => s.hidden = s !== current);
+  document.getElementById('title').textContent = current.dataset.title || '';
+  document.getElementById('homeBtn').hidden = current.id === 'home';
 }
 addEventListener('hashchange', route);
 route();
 
-function setupPicker(drop, input, onFiles) {
-  input.onchange = () => { onFiles([...input.files]); input.value = ''; };
-  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
-  drop.ondragleave = () => drop.classList.remove('over');
-  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); onFiles([...e.dataTransfer.files]); };
+(() => {
+  const root = document.documentElement;
+  try { root.dataset.theme = localStorage.getItem('toolbox.theme') || 'light'; } catch (e) {}
+  document.getElementById('theme').onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('toolbox.theme', root.dataset.theme); } catch (e) {}
+  };
+})();
+
+for (const button of document.querySelectorAll('[data-open]')) {
+  button.onclick = () => document.getElementById(button.dataset.open).click();
 }
-// A file dropped outside the drop box must not replace the app.
+
+// Files can be chosen with the input or dropped anywhere on the large work area.
+function setupPicker(drop, input, onFiles) {
+  const stage = drop.closest('.stage');
+  input.onchange = () => { onFiles([...input.files]); input.value = ''; };
+  stage.ondragover = e => { e.preventDefault(); stage.classList.add('over'); };
+  stage.ondragleave = e => { if (!stage.contains(e.relatedTarget)) stage.classList.remove('over'); };
+  stage.ondrop = e => { e.preventDefault(); stage.classList.remove('over'); onFiles([...e.dataTransfer.files]); };
+}
+// Hides the drop box once there is something to show.
+function setFilled(element, filled) {
+  element.closest('section').querySelector('.stage').classList.toggle('has', filled);
+}
+// A file dropped outside the work area must not replace the app.
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => e.preventDefault());
 

@@ -3,25 +3,12 @@
   let files = [], busy = false;
 
   function render() {
-    $('pList').replaceChildren(...files.map((f, i) => {
-      const li = document.createElement('li');
-      const name = document.createElement('span');
-      name.textContent = f.name;
-      li.append(name);
-      const btn = (label, title, off, fn) => {
-        const b = document.createElement('button');
-        b.textContent = label; b.title = title; b.disabled = off || busy;
-        b.onclick = () => { fn(); render(); };
-        li.append(b);
-      };
-      const swap = j => [files[i], files[j]] = [files[j], files[i]];
-      btn('↑', 'Move up', i === 0, () => swap(i - 1));
-      btn('↓', 'Move down', i === files.length - 1, () => swap(i + 1));
-      btn('✕', 'Remove', false, () => files.splice(i, 1));
-      return li;
-    }));
+    Preview.files($('pGrid'), files, busy, render);
+    $('pName').textContent = files.length ? `${files.length} file${files.length > 1 ? 's' : ''}` : 'No file chosen';
     $('pGo').disabled = busy || !files.length;
+    $('pClear').disabled = busy || !files.length;
   }
+  $('pClear').onclick = () => { files = []; $('pMsg').textContent = ''; render(); };
 
   setupPicker($('pDrop'), $('pInput'), picked => {
     const pictures = picked.filter(f => /^image\/(jpeg|png|webp)$/.test(f.type));

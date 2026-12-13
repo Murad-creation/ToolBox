@@ -30,7 +30,8 @@
     const m = text.match(/^(\d{0,13})(?:\.(\d{0,2}))?$/);
     const ok = m && (m[1] || m[2]);
     $('tMsg').textContent = text && !ok ? 'Write an amount like 125000.50 (up to 13 digits and 2 decimals).' : '';
-    $('tNumber').textContent = $('tBn').textContent = $('tEn').textContent = '';
+    $('tBn').textContent = $('tEn').textContent = '';
+    $('tNumber').textContent = '0';
     if (!ok) return;
     const taka = Number(m[1] || 0), poisha = Number((m[2] || '').padEnd(2, '0'));
     $('tNumber').textContent = taka.toLocaleString('en-IN') + (poisha ? '.' + String(poisha).padStart(2, '0') : '');

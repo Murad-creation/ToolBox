@@ -4,9 +4,11 @@
 
   function update() {
     const picked = pages.filter(p => p.picked).length;
-    $('eSave').disabled = !pages.length;
-    $('ePart').disabled = !picked;
-    $('eCount').textContent = file ? `${file.name}: ${pages.length} pages, ${picked} selected` : '';
+    $('eSave').disabled = $('eAll').disabled = !pages.length;
+    $('ePart').disabled = $('eDel').disabled = !picked;
+    $('eName').textContent = file ? file.name : 'No file chosen';
+    $('eCount').textContent = file ? `${pages.length} pages, ${picked} selected` : 'Click a page to select it.';
+    setFilled($('eGrid'), pages.length > 0);
   }
 
   function render() {
@@ -20,8 +22,10 @@
       p.canvas.style.transform = `rotate(${p.turn}deg)`;
       view.append(p.canvas);
       const label = document.createElement('div');
+      label.className = 'nm';
       label.textContent = `Page ${p.index + 1}`;
       const bar = document.createElement('div');
+      bar.className = 'bar';
       const btn = (text, title, off, fn) => {
         const b = document.createElement('button');
         b.textContent = text; b.title = title; b.disabled = off;
@@ -98,6 +102,12 @@
     if (/\.pdf$/i.test(f.name)) open(f);
     else $('eMsg').textContent = 'Please choose a PDF file.';
   });
+  $('eAll').onclick = () => {
+    const all = pages.every(p => p.picked);
+    pages.forEach(p => p.picked = !all);
+    render();
+  };
+  $('eDel').onclick = () => { pages = pages.filter(p => !p.picked); render(); };
   $('eSave').onclick = () => save([...pages], '-edited');
   $('ePart').onclick = () => save(pages.filter(p => p.picked), '-selected');
 })();

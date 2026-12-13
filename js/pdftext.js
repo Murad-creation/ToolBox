@@ -77,7 +77,8 @@ function setupConverter(prefix, ext, build) {
     if (!f || busy) return;
     const ok = /\.pdf$/i.test(f.name);
     file = ok ? f : null;
-    $('Name').textContent = ok ? f.name : '';
+    $('Name').textContent = ok ? f.name : 'No file chosen';
+    Preview.pages($('Grid'), file);
     $('Msg').textContent = ok ? '' : 'Please choose a PDF file.';
     $('Go').disabled = !ok;
   });
