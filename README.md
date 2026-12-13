@@ -8,5 +8,6 @@ No internet is needed and files are never uploaded.
 - PDF to Word (text and simple tables)
 - PDF to Excel (one sheet per page)
 - PDF Editor (rotate, delete, reorder and split pages)
+- PDF to Image (JPG or PNG; several pages come as a ZIP)
 - Merge PDF
 - Image Crop

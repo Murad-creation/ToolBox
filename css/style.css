@@ -25,3 +25,5 @@ canvas{max-width:100%;cursor:crosshair;touch-action:none;background:#fff}
 .thumb{display:flex;align-items:center;justify-content:center;height:160px;cursor:pointer}
 .thumb canvas{cursor:pointer;box-shadow:0 0 4px #0004}
 .page button{padding:2px 9px;margin:0 2px}
+.options{display:flex;flex-wrap:wrap;gap:16px}
+select,input{font:inherit;padding:4px 8px}
