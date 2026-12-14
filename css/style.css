@@ -90,3 +90,30 @@ details ul{margin:0;padding-left:18px}
 details a{color:var(--accent)}
 .dfoot{display:flex;justify-content:flex-end;padding:10px 18px;border-top:1px solid var(--line)}
 .dfoot button{min-width:90px}
+.tb{flex-wrap:wrap}
+.tb .sp{flex:1}
+button.on{background:var(--band);border-color:var(--accent);color:var(--bandtext);font-weight:600}
+.check{display:flex;align-items:center;gap:8px;font-size:13px}
+.sheet{position:relative;width:min(900px,calc(100% - 28px));margin:14px auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.sheet canvas{display:block;width:100%}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+.sheet svg *{vector-effect:non-scaling-stroke}
+.sheet .area{fill:rgba(20,110,220,.04);stroke:none}
+.sheet line.col,.sheet line.row{stroke:#1769d1;stroke-width:1.5}
+.sheet line.row{stroke-width:1;stroke-dasharray:5 3}
+.sheet line.grip{stroke:transparent;stroke-width:9;stroke-dasharray:none;pointer-events:stroke}
+.sheet svg[data-tool="move"] .grip.col{cursor:col-resize}
+.sheet svg[data-tool="move"] .grip.row{cursor:row-resize}
+.sheet svg[data-tool="delete"] .grip{cursor:pointer}
+.sheet svg[data-tool="column"],.sheet svg[data-tool="row"],.sheet svg[data-tool="table"]{cursor:crosshair}
+.sheet svg:not([data-tool="move"]):not([data-tool="delete"]) .grip{pointer-events:none}
+.sheet rect.line{fill:transparent;stroke:none}
+.sheet svg[data-tool="move"] rect.line{cursor:pointer}
+.sheet svg[data-tool="move"] rect.line:hover{stroke:#888;stroke-width:1}
+.sheet rect.line.hf{fill:rgba(240,140,20,.25);stroke:#e07b00;stroke-width:1}
+.sheet rect.new{fill:rgba(20,110,220,.15);stroke:#1769d1;stroke-width:1.5}
+.result-view{margin:14px;padding:12px 14px;background:var(--panel);border-radius:8px;box-shadow:var(--shadow);overflow:auto}
+.result-view h4{margin:8px 0 6px;color:var(--bandtext)}
+.result-view table{border-collapse:collapse;font-size:12.5px}
+.result-view td{border:1px solid var(--line);padding:2px 8px;vertical-align:top;min-width:24px}
+.result-view td.text{border-style:dashed}

@@ -2,11 +2,12 @@
 (() => {
   const $ = id => document.getElementById(id);
   const KEY = 'toolbox.settings';
-  const DEFAULTS = { theme: 'light', iType: 'image/jpeg', iDpi: '150', pSize: 'a4', xMode: 'one' };
+  const DEFAULTS = { theme: 'light', iType: 'image/jpeg', iDpi: '150', pSize: 'a4', xMode: 'one', wMode: 'pages', hf: 'first' };
   let S = { ...DEFAULTS };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
+  const SHARED = { xMode: ['xMode'], wMode: ['wMode'], hf: ['xHf', 'wHf'] };
   const dark = matchMedia('(prefers-color-scheme: dark)');
   function theme() {
     document.documentElement.dataset.theme = S.theme === 'auto' ? (dark.matches ? 'dark' : 'light') : S.theme;
@@ -17,13 +18,17 @@
   function apply() {
     theme();
     $('sTheme').value = S.theme;
-    for (const id of ['iType', 'iDpi', 'pSize', 'xMode']) $(id).value = $('s-' + id).value = S[id];
+    for (const id of ['iType', 'iDpi', 'pSize']) $(id).value = $('s-' + id).value = S[id];
+    for (const [key, ids] of Object.entries(SHARED)) for (const id of [...ids, 's-' + key]) $(id).value = S[key];
   }
   apply();
-  $('xMode').onchange = () => { S.xMode = $('s-xMode').value = $('xMode').value; save(); };
+  // Choices that can be made both in a tool and in the settings box.
+  for (const [key, ids] of Object.entries(SHARED)) {
+    for (const id of [...ids, 's-' + key]) $(id).addEventListener('change', () => { S[key] = $(id).value; save(); apply(); });
+  }
 
   $('sTheme').onchange = () => { S.theme = $('sTheme').value; save(); theme(); };
-  for (const id of ['iType', 'iDpi', 'pSize', 'xMode']) {
+  for (const id of ['iType', 'iDpi', 'pSize']) {
     $('s-' + id).onchange = () => { S[id] = $(id).value = $('s-' + id).value; save(); };
   }
   $('theme').onclick = () => {

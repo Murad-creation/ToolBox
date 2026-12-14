@@ -61,26 +61,32 @@
 
   <section id="word" class="tool" data-title="PDF to Word" hidden>
     <div class="card work">
-      <div class="tb"><button class="primary" data-open="wInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="wName">No file chosen</span></div>
+      <div class="tb"><button class="primary" data-open="wInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="wName">No file chosen</span><span class="sp"></span>
+        <button id="wPrev" title="Previous page">◀</button><span class="chip" id="wPageNo"></span><button id="wNext" title="Next page">▶</button>
+        <button id="wViewPage">Page</button><button id="wViewResult">Result</button></div>
       <div class="stage">
         <div class="drop"><button class="box" id="wDrop" data-open="wInput"><b>Drag a PDF file here</b><span>or click to choose</span></button></div>
-        <div class="grid" id="wGrid"></div>
+        <div class="sheet" id="wPage" hidden></div>
+        <div class="result-view" id="wResult" hidden></div>
       </div>
       <input type="file" id="wInput" accept=".pdf,application/pdf" hidden>
     </div>
-    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="wGo" disabled>Convert to Word</button><p class="msg" id="wMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Text and simple tables are converted. Pictures, colours and fonts are not copied. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
+    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="wGo" disabled>Convert to Word</button><p class="msg" id="wMsg" role="status"></p></div></div><div class="card"><h3>Options</h3><div class="body"><label class="row">Pages<select id="wMode"><option value="pages">New page for each PDF page</option><option value="continuous">One continuous document</option></select></label><label class="row">Header / footer<select id="wHf"><option value="first">First page only</option><option value="all">Keep all</option><option value="none">Remove</option></select></label><label class="check"><input type="checkbox" id="wOnce" checked> Keep a repeated table heading once</label></div></div><div class="card"><h3>Correct rows and columns</h3><div class="body"><div class="pair" id="wTools"><button data-tool="move">Move / mark</button><button data-tool="column">+ Column</button><button data-tool="row">+ Row</button><button data-tool="delete">Delete line</button><button data-tool="table">Mark table</button><button data-tool="remove">Remove table</button></div><button class="wide" id="wApply">Use these columns on all pages</button><button class="wide" id="wReset">Reset this page</button></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Blue lines are columns and rows. Orange boxes are header or footer. In “Move / mark”, drag a line to move it, or click a text line outside the table to mark it. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
   </section>
 
   <section id="excel" class="tool" data-title="PDF to Excel" hidden>
     <div class="card work">
-      <div class="tb"><button class="primary" data-open="xInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="xName">No file chosen</span></div>
+      <div class="tb"><button class="primary" data-open="xInput"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open file</button><span class="chip" id="xName">No file chosen</span><span class="sp"></span>
+        <button id="xPrev" title="Previous page">◀</button><span class="chip" id="xPageNo"></span><button id="xNext" title="Next page">▶</button>
+        <button id="xViewPage">Page</button><button id="xViewResult">Result</button></div>
       <div class="stage">
         <div class="drop"><button class="box" id="xDrop" data-open="xInput"><b>Drag a PDF file here</b><span>or click to choose</span></button></div>
-        <div class="grid" id="xGrid"></div>
+        <div class="sheet" id="xPage" hidden></div>
+        <div class="result-view" id="xResult" hidden></div>
       </div>
       <input type="file" id="xInput" accept=".pdf,application/pdf" hidden>
     </div>
-    <aside><div class="card"><h3>Options</h3><div class="body"><label class="row">Sheets<select id="xMode"><option value="one">All pages in one sheet</option><option value="pages">A sheet for each page</option></select></label></div></div><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="xGo" disabled>Convert to Excel</button><p class="msg" id="xMsg" role="status"></p></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Table borders in the PDF give the most accurate columns. Always check the result against the PDF. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
+    <aside><div class="card"><h3>Action</h3><div class="body"><button class="primary wide" id="xGo" disabled>Convert to Excel</button><p class="msg" id="xMsg" role="status"></p></div></div><div class="card"><h3>Options</h3><div class="body"><label class="row">Sheets<select id="xMode"><option value="one">All pages in one sheet</option><option value="pages">A sheet for each page</option></select></label><label class="row">Header / footer<select id="xHf"><option value="first">First page only</option><option value="all">Keep all</option><option value="none">Remove</option></select></label><label class="check"><input type="checkbox" id="xOnce" checked> Keep a repeated table heading once</label></div></div><div class="card"><h3>Correct rows and columns</h3><div class="body"><div class="pair" id="xTools"><button data-tool="move">Move / mark</button><button data-tool="column">+ Column</button><button data-tool="row">+ Row</button><button data-tool="delete">Delete line</button><button data-tool="table">Mark table</button><button data-tool="remove">Remove table</button></div><button class="wide" id="xApply">Use these columns on all pages</button><button class="wide" id="xReset">Reset this page</button></div></div><div class="card"><h3>Notes</h3><div class="body"><p class="note">Blue lines are columns and rows. Orange boxes are header or footer. In “Move / mark”, drag a line to move it, or click a text line outside the table to mark it. Scanned PDFs do not work, and Bangla text may come out wrong.</p></div></div></aside>
   </section>
 
   <section id="image" class="tool" data-title="PDF to Image" hidden>
@@ -140,6 +146,8 @@
     <label class="row">PDF to Image: quality<select id="s-iDpi"><option value="96">Small (96 DPI)</option><option value="150">Normal (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label>
     <label class="row">Image to PDF: page<select id="s-pSize"><option value="a4">A4</option><option value="fit">Same as picture</option></select></label>
     <label class="row">PDF to Excel: sheets<select id="s-xMode"><option value="one">All pages in one sheet</option><option value="pages">A sheet for each page</option></select></label>
+    <label class="row">PDF to Word: pages<select id="s-wMode"><option value="pages">New page for each PDF page</option><option value="continuous">One continuous document</option></select></label>
+    <label class="row">Header / footer<select id="s-hf"><option value="first">First page only</option><option value="all">Keep all</option><option value="none">Remove</option></select></label>
     <p class="note">CutFit has its own settings inside CutFit.</p>
     <button id="sReset">Reset to default</button>
     <details id="about">
@@ -166,6 +174,8 @@
 <script src="js/app.js"></script>
 <script src="js/preview.js"></script>
 <script src="js/pdftext.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/review.js"></script>
 <script src="js/word.js"></script>
 <script src="js/excel.js"></script>
 <script src="js/editor.js"></script>
